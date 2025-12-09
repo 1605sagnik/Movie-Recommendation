@@ -1,0 +1,128 @@
+<!-- templates/about.html -->
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  /* === Netflix Theme === */
+  body {
+      background-color: #141414;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+  }
+
+  h2.section-title {
+      color: #E50914;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+  }
+
+  p.lead {
+      color: #f1f1f1;
+      font-size: 1.1rem;
+  }
+
+  /* === About Section === */
+  .about-section {
+      background: #1F1F1F;
+      border-radius: 10px;
+      padding: 40px;
+      box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.6);
+  }
+
+  .about-section h4 {
+      color: #E50914;
+      font-weight: bold;
+  }
+
+  .team-card {
+      background-color: #1F1F1F;
+      color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 3px 10px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .team-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 6px 20px rgba(229, 9, 20, 0.4);
+  }
+
+  .team-card i {
+      color: #E50914;
+      font-size: 3rem;
+      margin-bottom: 10px;
+  }
+
+  /* === Navigation Buttons === */
+  .nav-buttons {
+      text-align: center;
+      margin-top: 3rem;
+  }
+
+  .nav-btn {
+      background-color: #E50914;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin: 0 10px;
+  }
+
+  .nav-btn:hover {
+      background-color: #b81d24;
+      transform: scale(1.05);
+  }
+</style>
+
+<!-- === About Page Content === -->
+<section class="about-section mb-5">
+  <h2 class="section-title">About CineScope</h2>
+  <p class="lead text-center mb-4">
+      CineScope is a smart, AI-driven movie recommendation system built for true film lovers.
+      We use machine learning to analyze genres, directors, and stars to bring you personalized movie suggestions
+      that fit your mood — just like Netflix, but for discovery.
+  </p>
+
+  <div class="row mt-5 text-center">
+    <div class="col-md-4">
+      <div class="team-card">
+        <i class="fa-solid fa-brain"></i>
+        <h5>Our Mission</h5>
+        <p>To redefine how audiences discover movies through the power of intelligent data-driven insights.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="team-card">
+        <i class="fa-solid fa-code"></i>
+        <h5>Our Technology</h5>
+        <p>We use advanced machine learning algorithms and content-based filtering for accurate recommendations.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="team-card">
+        <i class="fa-solid fa-users"></i>
+        <h5>Our Team</h5>
+        <p>Developed by passionate movie enthusiasts, combining AI innovation with cinematic storytelling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === Navigation Buttons (Previous & Next) === -->
+<div class="nav-buttons">
+  <a href="{{ url_for('home') }}" class="nav-btn">← Previous</a>
+  <a href="{{ url_for('services') }}" class="nav-btn">Next →</a>
+</div>
+
+{% endblock %}
